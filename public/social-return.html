@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Return to DEPRO Desk</title><p id="notice">Open this callback only through DEPRO Desk sign-in.</p>
+<script>
+const source=new URLSearchParams(location.search)
+history.replaceState(null,'',location.pathname)
+if(location.protocol==='https:'&&/^[a-zA-Z0-9_-]{43}$/.test(source.get('state')||'')){
+ const fields=new URLSearchParams()
+ for(const k of ['state','code','error'])fields.set(k,source.get(k)||'')
+ document.getElementById('notice').textContent='Returning to DEPRO Desk on this PC…'
+ location.replace('http://127.0.0.1:8765/#social-return?'+fields)
+}
+</script></html>
